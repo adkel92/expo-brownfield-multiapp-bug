@@ -1,0 +1,52 @@
+name: HostApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  HostApp:
+    type: application
+    platform: iOS
+    sources:
+      - HostApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.hostapp
+        INFOPLIST_FILE: HostApp/Info.plist
+        SWIFT_VERSION: "5.0"
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/Frameworks"
+    postBuildScripts:
+      - name: "Copy Brownfield Frameworks"
+        script: |
+          REPRO_ROOT="${PROJECT_DIR}/.."
+          APP_ONE_ARTIFACTS="${REPRO_ROOT}/app-one/artifacts/AppOneRNArtifacts/xcframeworks"
+          APP_TWO_ARTIFACTS="${REPRO_ROOT}/app-two/artifacts/AppTwoRNArtifacts/xcframeworks"
+          FRAMEWORKS_DIR="${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}"
+          mkdir -p "${FRAMEWORKS_DIR}"
+
+          copy_xcframework() {
+            local xcfw_path="$1"
+            local name=$(basename "$xcfw_path" .xcframework)
+            if [ "${PLATFORM_NAME}" = "iphonesimulator" ]; then
+              local slice="ios-arm64_x86_64-simulator"
+            else
+              local slice="ios-arm64"
+            fi
+            local src="${xcfw_path}/${slice}/${name}.framework"
+            if [ -d "$src" ]; then
+              cp -R "$src" "${FRAMEWORKS_DIR}/"
+            fi
+          }
+
+          # Shared RN frameworks (from app-one artifacts)
+          copy_xcframework "${APP_ONE_ARTIFACTS}/hermesvm.xcframework"
+          copy_xcframework "${APP_ONE_ARTIFACTS}/ReactNativeDependencies.xcframework"
+          copy_xcframework "${APP_ONE_ARTIFACTS}/React.xcframework"
+          copy_xcframework "${APP_ONE_ARTIFACTS}/ExpoModulesJSI.xcframework"
+
+          # App-specific frameworks
+          copy_xcframework "${APP_ONE_ARTIFACTS}/AppOneRN.xcframework"
+          copy_xcframework "${APP_TWO_ARTIFACTS}/AppTwoRN.xcframework"
+        basedOnDependencyAnalysis: false

@@ -1,0 +1,28 @@
+{
+  "name": "app-two",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "brownfield:ios": "npx expo-brownfield build:ios --release --package"
+  },
+  "dependencies": {
+    "expo": "~56.0.0-preview.10",
+    "expo-brownfield": "~56.0.8",
+    "expo-constants": "~56.0.9",
+    "expo-linking": "~56.0.6",
+    "expo-router": "~56.1.4",
+    "expo-status-bar": "~56.0.4",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-safe-area-context": "5.7.0",
+    "react-native-screens": "~4.25.0",
+    "react-native-webview": "13.16.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "typescript": "~5.8.3",
+    "@types/react": "~19.1.2"
+  },
+  "private": true
+}

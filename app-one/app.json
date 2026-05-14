@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "AppOne",
+    "slug": "app-one",
+    "version": "1.0.0",
+    "scheme": "appone",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.example.appone",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-brownfield", {
+        "ios": {
+          "targetName": "AppOneRN",
+          "bundleIdentifier": "com.example.appone",
+          "multipleFrameworks": true
+        }
+      }]
+    ]
+  }
+}

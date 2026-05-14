@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "AppTwo",
+    "slug": "app-two",
+    "version": "1.0.0",
+    "scheme": "apptwo",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.example.apptwo",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-brownfield", {
+        "ios": {
+          "targetName": "AppTwoRN",
+          "bundleIdentifier": "com.example.apptwo",
+          "multipleFrameworks": true
+        }
+      }]
+    ]
+  }
+}
